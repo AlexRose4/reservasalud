@@ -1,0 +1,12 @@
+== EVIDENCIA E1 · alumno=E004 · repo=AlexRose4/reservasalud · rama=docs/ia-y-evidencias · commit=19f1353 · hora=2026-12-22T15:34:13Z
+== QUÉ DEMUESTRA: Versiones del equipo E004
+== ORDEN: bash -c python3.12 --version; git --version; gh --version | head -1; docker --version; docker compose version; make --version | head -1
+
+Python 3.12.16
+git version 2.54.0 (Apple Git-157)
+gh version 2.102.0 (2026-09-30)
+Docker version 29.9.1, build dfc520d
+Docker Compose version v5.6.0
+GNU Make 3.81
+
+== CÓDIGO DE SALIDA: 0
