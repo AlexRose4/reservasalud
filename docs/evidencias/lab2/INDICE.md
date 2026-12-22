@@ -1,0 +1,12 @@
+# Índice de evidencias · Lab 2 · E004
+
+| ID | Qué demuestra | Archivo | Commit | Enlace (PR, ejecución del pipeline o Release) |
+|---|---|---|---|---|
+| E1 | Versiones del equipo E004 | [E1_20261222T153413Z.txt](E1_20261222T153413Z.txt) | `19f1353` |  |
+| E2 | Push directo a main rechazado por el ruleset | [E2_20261222T153655Z.txt](E2_20261222T153655Z.txt) | `7e37f1b` |  |
+| E2b | Ruleset activo en el repositorio | [E2b_20261222T153742Z.txt](E2b_20261222T153742Z.txt) | `19f1353` |  |
+| E3 | Reserva creada, historial y SMS en Mailpit | [E3_20261222T155030Z.txt](E3_20261222T155030Z.txt) | `19f1353` |  |
+| C1 | Cobertura y pruebas iniciales | [C1_20261222T162646Z.txt](C1_20261222T162646Z.txt) | `19f1353` |  |
+| C2 | Errores iniciales de Ruff | [C2_20261222T162649Z.txt](C2_20261222T162649Z.txt) | `19f1353` |  |
+| E4 | Línea base de SonarQube Cloud en main | [E4_20261222T163337Z.txt](E4_20261222T163337Z.txt) | `19f1353` |  |
+| E5 | Hotspots, bus factor y complejidad ciclomática | [E5_20261222T163545Z.txt](E5_20261222T163545Z.txt) | `19f1353` |  |

@@ -1,0 +1,62 @@
+== EVIDENCIA E5 · alumno=E004 · repo=AlexRose4/reservasalud · rama=docs/ia-y-evidencias · commit=19f1353 · hora=2026-12-22T16:35:45Z
+== QUÉ DEMUESTRA: Hotspots, bus factor y complejidad ciclomática
+== ORDEN: bash -c
+echo "=== ARCHIVOS MAS MODIFICADOS ==="
+git log lab2-inicio --format= --name-only | grep -v "^$" | sort | uniq -c | sort -rn | head -8
+echo "=== AUTORES DE SERVICIO_CITAS ==="
+git shortlog -sn lab2-inicio -- src/citas_api/servicio_citas.py
+echo "=== HISTORIAL DE SERVICIO_CITAS ==="
+git log lab2-inicio --date=short --format="%ad %an %s" -- src/citas_api/servicio_citas.py
+echo "=== COMPLEJIDAD ==="
+.venv/bin/ruff check src --select C901 --config "lint.mccabe.max-complexity=1" --output-format concise || true
+echo "=== MENSAJES DE LOS 15 COMMITS ORIGINALES ==="
+git log lab2-inicio --format="%s"
+
+
+=== ARCHIVOS MAS MODIFICADOS ===
+  10 src/citas_api/servicio_citas.py
+   3 src/citas_api/main.py
+   2 requirements.txt
+   2 requirements.in
+   1 tests/caracterizacion/test_ejemplo_reservar.py
+   1 tests/caracterizacion/conftest.py
+   1 tests/caracterizacion/__init__.py
+   1 tests/__init__.py
+=== AUTORES DE SERVICIO_CITAS ===
+     8	Marta Ruiz
+     2	Óscar Lema
+=== HISTORIAL DE SERVICIO_CITAS ===
+2026-05-11 Marta Ruiz hotfix horario hasta 19:30
+2026-03-02 Marta Ruiz quitar espacios del teléfono también en el historial
+2026-01-12 Óscar Lema no permitir fines de semana
+2025-12-01 Marta Ruiz validar teléfono
+2025-11-17 Marta Ruiz historial de paciente
+2025-10-20 Marta Ruiz arreglo cancelar: 24h y SMS
+2025-10-06 Marta Ruiz cancelar citas
+2025-09-29 Óscar Lema fix: cardiología dura 45 minutos
+2025-09-15 Marta Ruiz añadir SMS de confirmación
+2025-09-08 Marta Ruiz Primera versión de la API de citas
+=== COMPLEJIDAD ===
+src/citas_api/servicio_citas.py:40:9: C901 `crear_tablas` is too complex (3 > 1)
+src/citas_api/servicio_citas.py:67:9: C901 `reservar` is too complex (13 > 1)
+src/citas_api/servicio_citas.py:143:9: C901 `cancelar` is too complex (5 > 1)
+src/citas_api/servicio_citas.py:176:9: C901 `historial` is too complex (2 > 1)
+Found 4 errors.
+=== MENSAJES DE LOS 15 COMMITS ORIGINALES ===
+chore: punto de partida del Lab 2
+feat(dominio): módulo agenda para la refactorización
+hotfix horario hasta 19:30
+docs: README
+quitar espacios del teléfono también en el historial
+wip justificantes
+no permitir fines de semana
+validar teléfono
+historial de paciente
+docker compose para desarrollo
+arreglo cancelar: 24h y SMS
+cancelar citas
+fix: cardiología dura 45 minutos
+añadir SMS de confirmación
+Primera versión de la API de citas
+
+== CÓDIGO DE SALIDA: 0

@@ -1,0 +1,8 @@
+== EVIDENCIA C2 · alumno=E004 · repo=AlexRose4/reservasalud · rama=docs/ia-y-evidencias · commit=19f1353 · hora=2026-12-22T16:26:49Z
+== QUÉ DEMUESTRA: Errores iniciales de Ruff
+== ORDEN: .venv/bin/ruff check src tests --statistics
+
+1	B904	raise-without-from-inside-except
+Found 1 error.
+
+== CÓDIGO DE SALIDA: 1
