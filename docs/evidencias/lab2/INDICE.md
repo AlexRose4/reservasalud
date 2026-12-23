@@ -10,3 +10,4 @@
 | C2 | Errores iniciales de Ruff | [C2_20261222T162649Z.txt](C2_20261222T162649Z.txt) | `19f1353` |  |
 | E4 | Línea base de SonarQube Cloud en main | [E4_20261222T163337Z.txt](E4_20261222T163337Z.txt) | `19f1353` |  |
 | E5 | Hotspots, bus factor y complejidad ciclomática | [E5_20261222T163545Z.txt](E5_20261222T163545Z.txt) | `19f1353` |  |
+| E6 | Suite inicial de caracterización: 29 casos en verde | [E6_20261223T145151Z.txt](E6_20261223T145151Z.txt) | `9fcb7b2` |  |

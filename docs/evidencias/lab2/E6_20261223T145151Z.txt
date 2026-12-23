@@ -1,0 +1,46 @@
+== EVIDENCIA E6 · alumno=E004 · repo=AlexRose4/reservasalud · rama=test/caracterizacion-lab2 · commit=9fcb7b2 · hora=2026-12-23T14:51:51Z
+== QUÉ DEMUESTRA: Suite inicial de caracterización: 29 casos en verde
+== ORDEN: pytest -m caracterizacion -v
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/alexrose/Desktop/UCAM/Ingeniería Informática/Cuarto Curso/Calidad del Software/Tareas/Práctica 4/reservasalud/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/alexrose/Desktop/UCAM/Ingeniería Informática/Cuarto Curso/Calidad del Software/Tareas/Práctica 4/reservasalud
+configfile: pyproject.toml
+testpaths: tests
+plugins: platformdirs-4.16.0, cov-7.1.0, anyio-4.16.0
+collecting ... collected 29 items
+
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_cita_envia_sms PASSED [  3%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_dos_veces_devuelve_409 PASSED [  6%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_cita_inexistente_devuelve_404 PASSED [ 10%]
+tests/caracterizacion/test_cancelar_historial.py::test_cancelar_libera_hueco PASSED [ 13%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_ordenado_y_con_estado PASSED [ 17%]
+tests/caracterizacion/test_cancelar_historial.py::test_historial_sin_citas_devuelve_lista_vacia PASSED [ 20%]
+tests/caracterizacion/test_cancelar_historial.py::test_especialidades_y_duraciones PASSED [ 24%]
+tests/caracterizacion/test_ejemplo_reservar.py::test_reservar_dermatologia_asigna_primer_profesional_y_envia_sms PASSED [ 27%]
+tests/caracterizacion/test_horario.py::test_limites_horario[07:45-antes-apertura] PASSED [ 31%]
+tests/caracterizacion/test_horario.py::test_limites_horario[08:00-apertura] PASSED [ 34%]
+tests/caracterizacion/test_horario.py::test_limites_horario[08:15-despues-apertura] PASSED [ 37%]
+tests/caracterizacion/test_horario.py::test_limites_horario[19:15-antes-cierre] PASSED [ 41%]
+tests/caracterizacion/test_horario.py::test_limites_horario[19:30-limite-cierre] PASSED [ 44%]
+tests/caracterizacion/test_horario.py::test_limites_horario[19:45-despues-cierre] PASSED [ 48%]
+tests/caracterizacion/test_horario.py::test_limites_horario[10:10-fuera-de-intervalo] PASSED [ 51%]
+tests/caracterizacion/test_horario.py::test_fin_de_semana_no_admite_reservas PASSED [ 55%]
+tests/caracterizacion/test_horario.py::test_cardiologia_1930_termina_2015 PASSED [ 58%]
+tests/caracterizacion/test_reservar.py::test_cardiologia_dura_45_minutos PASSED [ 62%]
+tests/caracterizacion/test_reservar.py::test_segunda_reserva_asigna_otro_profesional PASSED [ 65%]
+tests/caracterizacion/test_reservar.py::test_dermatologia_sin_profesionales_libres PASSED [ 68%]
+tests/caracterizacion/test_reservar.py::test_telefono_con_espacios_se_normaliza PASSED [ 72%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[especialidad-desconocida] PASSED [ 75%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[paciente-vacio] PASSED [ 79%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[telefono-corto] PASSED [ 82%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[telefono-con-guiones] PASSED [ 86%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[fecha-invalida] PASSED [ 89%]
+tests/caracterizacion/test_reservar.py::test_datos_no_validos_devuelven_422_sin_sms[fecha-pasada] PASSED [ 93%]
+tests/caracterizacion/test_reservar.py::test_sms_confirmacion_contiene_texto_exacto PASSED [ 96%]
+tests/caracterizacion/test_reservar.py::test_citas_solapadas_a_1000_y_1015 PASSED [100%]
+
+============================== 29 passed in 1.57s ==============================
+
+== CÓDIGO DE SALIDA: 0
