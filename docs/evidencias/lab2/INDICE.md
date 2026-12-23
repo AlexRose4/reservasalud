@@ -16,3 +16,5 @@
 | E6 | Suite completa de caracterización después de corregir SQL | [E6_20261223T145956Z.txt](E6_20261223T145956Z.txt) | `b1dd449` |  |
 | E8 | Revisión de IA y auditoría estructural | [E8_revision-ia.md](E8_revision-ia.md) | — | Pendiente de PR |
 | E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261223T220717Z.txt](E9_20261223T220717Z.txt) | `32eabd8` |  |
+| E10a | Medición: cinco ejecuciones de cada suite | [E10a_20261223T221632Z.txt](E10a_20261223T221632Z.txt) | `2e90aaf` |  |
+| E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261223T221710Z.txt](E10b_20261223T221710Z.txt) | `2e90aaf` |  |
