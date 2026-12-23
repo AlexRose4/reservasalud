@@ -1,0 +1,14 @@
+== EVIDENCIA E9 · alumno=E004 · repo=AlexRose4/reservasalud · rama=refactor/puertos-adaptadores · commit=32eabd8 · hora=2026-12-23T22:07:17Z
+== QUÉ DEMUESTRA: Refactorización por pasos y caracterización en verde sin el servicio heredado
+== ORDEN: bash -c git log --oneline main..HEAD; ls src/citas_api/servicio_citas.py 2>&1; pytest -m caracterizacion -q
+
+32eabd8 style: aplicar formato Ruff a la nueva arquitectura
+75b0ca7 refactor(api): conectar casos de uso mediante inyeccion
+4deff16 refactor(adaptadores): integrar PostgreSQL SMTP y reloj
+6e3f443 refactor(aplicacion): introducir casos de uso de citas
+191a5cf refactor(dominio): separar entidades reglas y puertos
+ls: src/citas_api/servicio_citas.py: No such file or directory
+..............................                                           [100%]
+30 passed in 1.68s
+
+== CÓDIGO DE SALIDA: 0

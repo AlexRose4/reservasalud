@@ -15,3 +15,4 @@
 | E7b | Prueba de inyección SQL en verde tras la consulta parametrizada | [E7b_20261223T145955Z.txt](E7b_20261223T145955Z.txt) | `b1dd449` |  |
 | E6 | Suite completa de caracterización después de corregir SQL | [E6_20261223T145956Z.txt](E6_20261223T145956Z.txt) | `b1dd449` |  |
 | E8 | Revisión de IA y auditoría estructural | [E8_revision-ia.md](E8_revision-ia.md) | — | Pendiente de PR |
+| E9 | Refactorización por pasos y caracterización en verde sin el servicio heredado | [E9_20261223T220717Z.txt](E9_20261223T220717Z.txt) | `32eabd8` |  |
