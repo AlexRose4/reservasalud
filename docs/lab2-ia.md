@@ -1,3 +1,4 @@
+
 He leído la política de uso de IA de la asignatura.
 
 # Declaración de uso de IA · Lab 2 · E004
@@ -31,3 +32,13 @@ He leído la política de uso de IA de la asignatura.
 - **Propósito (para qué lo necesitaba):** Documentar correctamente el problema de seguridad detectado en el historial de pacientes.
 - **Qué hace (con mis palabras; línea a línea si es corto):** La herramienta me ayudó a organizar la información del aviso de seguridad, explicar el origen del problema, describir su impacto y dejar indicada la corrección que se realizará posteriormente.
 - **Evidencia de ejecución:** Borrador privado de GitHub `GHSA-hxm8-gq89-5qhp`.
+
+## Entrada 4
+
+- **Herramienta:** ChatGPT.
+- **Prompt:** Instrucción del enunciado utilizada para orientar la revisión: «Actúa como revisor senior de código Python. Revisa este archivo como si fuera un Pull Request. Para cada problema indica: línea, principio o regla que incumple, gravedad (alta, media, baja) y una propuesta concreta de cambio. Incluye diseño (SOLID), seguridad, pruebas y estilo».
+- **Código recibido (el fragmento, o la ruta del archivo donde está):** No se generó código ejecutable. Se recibió una revisión técnica que se conserva en `docs/evidencias/lab2/E8_revision-ia.md`.
+- **Dónde lo usé (parte, archivo o pregunta):** Partes F.2 y F.3, revisión estructural y auditoría de IA.
+- **Propósito (para qué lo necesitaba):** Comparar una revisión automática del servicio heredado con los problemas de diseño identificados durante el laboratorio.
+- **Qué hace (con mis palabras; línea a línea si es corto):** La revisión señala problemas de responsabilidades, dependencias, duplicación, complejidad y capacidad de prueba. Después se contrastan sus observaciones con el código y las evidencias del laboratorio, distinguiendo las justificadas de las que requieren más comprobación.
+- **Evidencia de ejecución:** `docs/evidencias/lab2/E8_revision-ia.md` y tabla de auditoría de `docs/revision-estructural.md`.
