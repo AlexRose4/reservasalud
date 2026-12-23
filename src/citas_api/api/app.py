@@ -1,4 +1,3 @@
-
 """API HTTP y raíz de composición de ReservaSalud."""
 
 import os
@@ -113,8 +112,7 @@ def salud() -> dict:
 @rutas.get("/especialidades")
 def especialidades() -> list[dict]:
     return [
-        {"especialidad": nombre, "duracion_min": minutos}
-        for nombre, minutos in DURACIONES.items()
+        {"especialidad": nombre, "duracion_min": minutos} for nombre, minutos in DURACIONES.items()
     ]
 
 

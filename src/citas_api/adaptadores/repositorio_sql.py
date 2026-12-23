@@ -1,4 +1,3 @@
-
 """Adaptador de persistencia de citas mediante SQLAlchemy."""
 
 from dataclasses import replace
@@ -86,9 +85,7 @@ class RepositorioCitasSQL:
                 )
             )
 
-            total = conn.execute(
-                text("SELECT count(*) FROM profesionales")
-            ).scalar()
+            total = conn.execute(text("SELECT count(*) FROM profesionales")).scalar()
 
             if total == 0:
                 for nombre, especialidad in PROFESIONALES:
@@ -110,16 +107,11 @@ class RepositorioCitasSQL:
                 {"especialidad": especialidad},
             ).all()
 
-        return [
-            Profesional(fila.id, fila.nombre, fila.especialidad)
-            for fila in filas
-        ]
+        return [Profesional(fila.id, fila.nombre, fila.especialidad) for fila in filas]
 
     def citas_activas_de(self, profesional_id: int) -> list[Cita]:
         with self._engine.connect() as conn:
-            filas = conn.execute(
-                _CITAS_ACTIVAS, {"id": profesional_id}
-            ).all()
+            filas = conn.execute(_CITAS_ACTIVAS, {"id": profesional_id}).all()
 
         return [_convertir_cita(fila) for fila in filas]
 
@@ -146,9 +138,7 @@ class RepositorioCitasSQL:
 
     def obtener(self, cita_id: int) -> Cita | None:
         with self._engine.connect() as conn:
-            fila = conn.execute(
-                _CITA_POR_ID, {"id": cita_id}
-            ).first()
+            fila = conn.execute(_CITA_POR_ID, {"id": cita_id}).first()
 
         return None if fila is None else _convertir_cita(fila)
 
@@ -161,8 +151,6 @@ class RepositorioCitasSQL:
 
     def historial(self, telefono: str) -> list[Cita]:
         with self._engine.connect() as conn:
-            filas = conn.execute(
-                _HISTORIAL, {"telefono": telefono}
-            ).all()
+            filas = conn.execute(_HISTORIAL, {"telefono": telefono}).all()
 
         return [_convertir_cita(fila) for fila in filas]

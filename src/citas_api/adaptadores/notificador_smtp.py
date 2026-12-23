@@ -1,4 +1,3 @@
-
 """Adaptador para enviar notificaciones mediante SMTP."""
 
 import smtplib

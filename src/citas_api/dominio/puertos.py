@@ -1,4 +1,3 @@
-
 """Interfaces que permiten separar el dominio de la infraestructura."""
 
 from datetime import datetime

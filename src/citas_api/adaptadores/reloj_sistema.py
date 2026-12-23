@@ -1,4 +1,3 @@
-
 """Adaptador del reloj real del sistema."""
 
 from datetime import datetime

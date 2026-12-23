@@ -1,4 +1,3 @@
-
 """Casos de uso de las citas, independientes de HTTP y de la infraestructura."""
 
 from citas_api.dominio.agenda import Franja, solapa
@@ -26,9 +25,7 @@ class ReservarCita:
             ]
 
             if not any(solapa(nueva, ocupada) for ocupada in ocupadas):
-                cita = self._repo.guardar(
-                    Cita(None, prof, paciente, tel, especialidad, ini, fin)
-                )
+                cita = self._repo.guardar(Cita(None, prof, paciente, tel, especialidad, ini, fin))
 
                 mensaje = (
                     f"ReservaSalud: cita de {especialidad} el {ini:%d/%m/%Y} "

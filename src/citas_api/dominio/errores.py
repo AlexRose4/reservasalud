@@ -1,4 +1,3 @@
-
 """Errores propios del dominio, independientes de HTTP."""
 
 

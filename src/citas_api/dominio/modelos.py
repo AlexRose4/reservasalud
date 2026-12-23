@@ -1,4 +1,3 @@
-
 """Entidades y reglas de negocio de ReservaSalud."""
 
 from dataclasses import dataclass, replace
