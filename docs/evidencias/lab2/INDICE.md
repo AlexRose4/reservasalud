@@ -20,3 +20,5 @@
 | E10b | Pruebas unitarias en verde con Docker parado | [E10b_20261223T221710Z.txt](E10b_20261223T221710Z.txt) | `2e90aaf` |  |
 | E11a | Prueba de fuego: dos contratos rotos | [E11a_20261223T224727Z.txt](E11a_20261223T224727Z.txt) | `d4056bc` |  |
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261223T224733Z.txt](E11b_20261223T224733Z.txt) | `d4056bc` |  |
+| E12a | G0: Gitleaks bloquea un secreto ficticio | [E12a_20261224T112533Z.txt](E12a_20261224T112533Z.txt) | `d4229d0` |  |
+| E12b | G0: import-linter bloquea un import prohibido | [E12b_20261224T112618Z.txt](E12b_20261224T112618Z.txt) | `d4229d0` |  |

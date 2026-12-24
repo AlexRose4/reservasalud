@@ -51,4 +51,3 @@ La mayoría de las observaciones están respaldadas por el código o por las evi
 La observación 9 se clasifica como discutible porque describe una posibilidad futura, no un fallo demostrado. La observación 10 identifica una ruta de ejecución que convendría probar antes de modificar el código.
 
 La revisión automática resulta útil para localizar problemas, pero las propuestas deben comprobarse con mediciones y pruebas. Por ese motivo, la refactorización de la Parte G se realizará de forma progresiva, utilizando la suite de caracterización como control.
-

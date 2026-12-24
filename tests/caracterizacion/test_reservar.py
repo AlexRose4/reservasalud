@@ -1,4 +1,3 @@
-
 from datetime import datetime, timedelta
 
 import pytest
@@ -61,7 +60,6 @@ def test_telefono_con_espacios_se_normaliza(cliente, buzon_sms):
     assert mensajes[0]["para"] == "34600111222@sms.reservasalud.test"
 
 
-
 @pytest.mark.parametrize(
     ("cambios", "detalle"),
     [
@@ -92,18 +90,16 @@ def test_telefono_con_espacios_se_normaliza(cliente, buzon_sms):
         ),
         pytest.param(
             {
-                "inicio": (
-                    datetime.now() - timedelta(days=1)
-                ).replace(hour=10, minute=0, second=0, microsecond=0).isoformat()
+                "inicio": (datetime.now() - timedelta(days=1))
+                .replace(hour=10, minute=0, second=0, microsecond=0)
+                .isoformat()
             },
             "No se puede reservar en el pasado",
             id="fecha-pasada",
         ),
     ],
 )
-def test_datos_no_validos_devuelven_422_sin_sms(
-    cliente, buzon_sms, cambios, detalle
-):
+def test_datos_no_validos_devuelven_422_sin_sms(cliente, buzon_sms, cambios, detalle):
     respuesta = cliente.post("/citas", json=solicitud(**cambios))
 
     assert respuesta.status_code == 422
