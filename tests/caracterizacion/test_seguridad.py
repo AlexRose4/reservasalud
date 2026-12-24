@@ -1,4 +1,3 @@
-
 from tests.caracterizacion.conftest import solicitud
 
 

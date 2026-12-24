@@ -1,4 +1,3 @@
-
 from datetime import timedelta
 
 from tests.caracterizacion.conftest import dia_laborable, solicitud
@@ -6,9 +5,7 @@ from tests.caracterizacion.conftest import dia_laborable, solicitud
 
 def test_cancelar_cita_envia_sms(cliente, buzon_sms):
     inicio = dia_laborable(dias_vista=7)
-    cita = cliente.post(
-        "/citas", json=solicitud(inicio=inicio.isoformat())
-    ).json()
+    cita = cliente.post("/citas", json=solicitud(inicio=inicio.isoformat())).json()
 
     respuesta = cliente.delete(f"/citas/{cita['id']}")
 
@@ -60,9 +57,7 @@ def test_historial_ordenado_y_con_estado(cliente):
     tarde = temprano + timedelta(hours=2)
 
     cliente.post("/citas", json=solicitud(inicio=tarde.isoformat()))
-    segunda = cliente.post(
-        "/citas", json=solicitud(inicio=temprano.isoformat())
-    )
+    segunda = cliente.post("/citas", json=solicitud(inicio=temprano.isoformat()))
     cliente.delete(f"/citas/{segunda.json()['id']}")
 
     respuesta = cliente.get("/pacientes/+34600111222/citas")

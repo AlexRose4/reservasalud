@@ -1,4 +1,3 @@
-
 from datetime import timedelta
 
 import pytest
@@ -54,6 +53,4 @@ def test_cardiologia_1930_termina_2015(cliente):
     )
 
     assert respuesta.status_code == 201
-    assert respuesta.json()["fin"] == (
-        inicio + timedelta(minutes=45)
-    ).isoformat()
+    assert respuesta.json()["fin"] == (inicio + timedelta(minutes=45)).isoformat()
