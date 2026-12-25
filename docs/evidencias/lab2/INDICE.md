@@ -22,3 +22,4 @@
 | E11b | Tres contratos de arquitectura cumplidos | [E11b_20261223T224733Z.txt](E11b_20261223T224733Z.txt) | `d4056bc` |  |
 | E12a | G0: Gitleaks bloquea un secreto ficticio | [E12a_20261224T112533Z.txt](E12a_20261224T112533Z.txt) | `d4229d0` |  |
 | E12b | G0: import-linter bloquea un import prohibido | [E12b_20261224T112618Z.txt](E12b_20261224T112618Z.txt) | `d4229d0` |  |
+| E13 | G3: bloqueo sin aprobación y desbloqueo tras revisión de Code Owner | [E13_20261225T114423Z.txt](E13_20261225T114423Z.txt) | `834f5e4` |  |
