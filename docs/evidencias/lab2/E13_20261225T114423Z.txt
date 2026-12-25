@@ -1,0 +1,7 @@
+== EVIDENCIA E13 · alumno=E004 · repo=AlexRose4/reservasalud · rama=test/g3-aprobacion · commit=834f5e4 · hora=2026-12-25T11:44:23Z
+== QUÉ DEMUESTRA: G3: bloqueo sin aprobación y desbloqueo tras revisión de Code Owner
+== ORDEN: gh pr view 25 --json number,state,reviewDecision,reviews,mergeStateStatus
+
+{"mergeStateStatus":"CLEAN","number":25,"reviewDecision":"APPROVED","reviews":[{"id":"PRR_kwDOWdfK_c8AAAABg9s--Q","author":{"login":"alopez579-ucam"},"authorAssociation":"COLLABORATOR","body":"","submittedAt":"2026-12-25T11:42:49Z","includesCreatedEdit":false,"reactionGroups":[],"state":"APPROVED","commit":{"oid":"834f5e4c566243151f118b300783c7b902b1efe5"}},{"id":"PRR_kwDOWdfK_c8AAAABg9uUvw","author":{"login":"AlexRose4"},"authorAssociation":"OWNER","body":"","submittedAt":"2026-12-25T11:43:00Z","includesCreatedEdit":false,"reactionGroups":[],"state":"COMMENTED","commit":{"oid":"834f5e4c566243151f118b300783c7b902b1efe5"}}],"state":"OPEN"}
+
+== CÓDIGO DE SALIDA: 0
