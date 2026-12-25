@@ -17,27 +17,27 @@ PROFESIONALES = [
     ("Dr. Sergio Prieto", "medicina_general"),
 ]
 
-_COLUMNAS_CITA = (
-    "c.id, c.paciente, c.telefono, c.especialidad, "
-    "c.inicio, c.fin, c.estado, "
-    "p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp"
-)
-
 _CITA_POR_ID = text(
-    f"SELECT {_COLUMNAS_CITA} "
+    "SELECT c.id, c.paciente, c.telefono, c.especialidad, "
+    "c.inicio, c.fin, c.estado, "
+    "p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp "
     "FROM citas c JOIN profesionales p ON p.id = c.profesional_id "
     "WHERE c.id = :id"
 )
 
 _CITAS_ACTIVAS = text(
-    f"SELECT {_COLUMNAS_CITA} "
+    "SELECT c.id, c.paciente, c.telefono, c.especialidad, "
+    "c.inicio, c.fin, c.estado, "
+    "p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp "
     "FROM citas c JOIN profesionales p ON p.id = c.profesional_id "
     "WHERE c.profesional_id = :id AND c.estado = 'activa' "
     "ORDER BY c.inicio, c.id"
 )
 
 _HISTORIAL = text(
-    f"SELECT {_COLUMNAS_CITA} "
+    "SELECT c.id, c.paciente, c.telefono, c.especialidad, "
+    "c.inicio, c.fin, c.estado, "
+    "p.id AS pid, p.nombre AS pnombre, p.especialidad AS pesp "
     "FROM citas c JOIN profesionales p ON p.id = c.profesional_id "
     "WHERE c.telefono = :telefono ORDER BY c.inicio, c.id"
 )
