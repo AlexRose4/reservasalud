@@ -1,0 +1,7 @@
+== EVIDENCIA E15 · alumno=E004 · repo=AlexRose4/reservasalud · rama=docs/evidencia-e15 · commit=de77c5d · hora=2026-12-26T11:41:25Z
+== QUÉ DEMUESTRA: Release v1.0.0 con notas y paquete de evidencias E004
+== ORDEN: gh release view v1.0.0 --json tagName,url,assets
+
+{"assets":[{"apiUrl":"https://api.github.com/repos/AlexRose4/reservasalud/releases/assets/946130615","contentType":"application/x-gtar","createdAt":"2026-12-26T11:39:55Z","digest":"sha256:2d390ea84cbd8f6f10d9c75baf432bf2af1ff3f30431eb156213372878b0d488","downloadCount":0,"id":"RA_kwDOWdfK_c44ZM63","label":"","name":"evidencias-lab2-E004.tar.gz","size":15243,"state":"uploaded","updatedAt":"2026-12-26T11:39:56Z","url":"https://github.com/AlexRose4/reservasalud/releases/download/v1.0.0/evidencias-lab2-E004.tar.gz"},{"apiUrl":"https://api.github.com/repos/AlexRose4/reservasalud/releases/assets/946130616","contentType":"application/octet-stream","createdAt":"2026-12-26T11:39:55Z","digest":"sha256:82c3d2466c8da5d7517db03d9f1f7139b3c288a83e45adfae270c6e4fb9b9b86","downloadCount":0,"id":"RA_kwDOWdfK_c44ZM64","label":"","name":"evidencias-lab2-E004.tar.gz.sha256","size":94,"state":"uploaded","updatedAt":"2026-12-26T11:39:56Z","url":"https://github.com/AlexRose4/reservasalud/releases/download/v1.0.0/evidencias-lab2-E004.tar.gz.sha256"}],"tagName":"v1.0.0","url":"https://github.com/AlexRose4/reservasalud/releases/tag/v1.0.0"}
+
+== CÓDIGO DE SALIDA: 0
