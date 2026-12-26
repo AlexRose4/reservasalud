@@ -1,0 +1,31 @@
+== EVIDENCIA E13c · alumno=E004 · repo=AlexRose4/reservasalud · rama=docs/cierre-lab2 · commit=8d35f42 · hora=2026-12-26T10:57:14Z
+== QUÉ DEMUESTRA: G1: Trivy bloquea cuatro vulnerabilidades HIGH en python-multipart
+== ORDEN: bash -c
+    echo "=== TRABAJO TRIVY ==="
+    gh run view 51578220162 \
+      --json jobs \
+      --jq ".jobs[] | select(.name | contains(\"Trivy\")) | {name,conclusion,databaseId}"
+
+    echo "=== VULNERABILIDADES DETECTADAS ==="
+    gh run view 51578220162 --log-failed |
+      grep -E "CVE-[0-9]{4}-[0-9]+|Total: [0-9]+|python-multipart" |
+      tail -15
+
+    echo "=== CORRECCION ==="
+    gh pr view 20 \
+      --json number,state,mergedAt,url \
+      --jq "{number,state,mergedAt,url}"
+
+
+=== TRABAJO TRIVY ===
+{"conclusion":"failure","databaseId":159413445559,"name":"G1 · SCA (Trivy)"}
+=== VULNERABILIDADES DETECTADAS ===
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:46:01.0509977Z Total: 4 (HIGH: 4, CRITICAL: 0)
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:46:01.0512822Z │ python-multipart │ CVE-2024-53981 │ HIGH     │ fixed  │ 0.0.17            │ 0.0.18        │ python-multipart: python-multipart has a DoS via deformation │
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:46:01.0515162Z │                  │ CVE-2026-24486 │          │        │                   │ 0.0.22        │ python-multipart: Python-Multipart: Arbitrary file write via │
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:46:01.0517481Z │                  │ CVE-2026-42561 │          │        │                   │ 0.0.27        │ python-multipart: python-multipart: Denial of Service via    │
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:46:01.0519757Z │                  │ CVE-2026-53539 │          │        │                   │ 0.0.30        │ python-multipart: Python-Multipart: Denial of Service via    │
+=== CORRECCION ===
+{"mergedAt":"2026-12-24T12:00:25Z","number":20,"state":"MERGED","url":"https://github.com/AlexRose4/reservasalud/pull/20"}
+
+== CÓDIGO DE SALIDA: 0

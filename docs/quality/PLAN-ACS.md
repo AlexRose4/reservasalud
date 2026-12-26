@@ -100,15 +100,15 @@ Cada gate define su criterio, umbral, acción, responsable y evidencia.
 
 | Gate y estado | Criterio | Umbral | Acción | Responsable | Evidencia |
 |---|---|---|---|---|---|
-| G0 · En implantación (Lab 2) | Estilo, secretos y arquitectura antes del commit | 0 errores bloqueantes de Ruff, Gitleaks e import-linter | Hard: rechazar commit | Autor | Registro de pre-commit y E12 |
-| G1 · En implantación (Lab 2) | Pruebas, SAST y dependencias en cada PR | Pruebas en verde y 0 hallazgos bloqueantes de Semgrep/Trivy | Hard: bloquear PR | Autor | GitHub Actions, E13 y E14 |
-| G2 · En implantación (Lab 2) | Calidad del código nuevo | Quality Gate de SonarQube en verde | Hard: bloquear fusión | Autor y revisor | SonarQube Cloud y checks del PR |
-| G3 · En implantación (Lab 2) | Revisión del código por propietario | Al menos 1 aprobación válida | Hard: bloquear fusión | Revisor | CODEOWNERS, ruleset y E14 |
+| G0 · Implantado (Lab 2) | Estilo, secretos y arquitectura antes del commit | 0 errores bloqueantes de Ruff, Gitleaks e import-linter | Hard: rechazar commit | Autor | Registro de pre-commit y E12 |
+| G1 · Implantado (Lab 2) | Pruebas, SAST y dependencias en cada PR | Pruebas en verde y 0 hallazgos bloqueantes de Semgrep/Trivy | Hard: bloquear PR | Autor | GitHub Actions, E13 y E14 |
+| G2 · Implantado (Lab 2) | Calidad del código nuevo | Quality Gate de SonarQube en verde | Hard: bloquear fusión | Autor y revisor | SonarQube Cloud y checks del PR |
+| G3 · Implantado (Lab 2) | Revisión del código por propietario | Al menos 1 aprobación válida | Hard: bloquear fusión | Revisor | CODEOWNERS, ruleset y E14 |
 | G4 · Planificado (Lab 4) | Validaciones de despliegue | 100 % de comprobaciones obligatorias superadas | Hard: bloquear despliegue | Responsable de despliegue | Ejecución del pipeline |
 | G5 · Planificado (Lab 3) | Validación de pruebas y calidad ampliada | Cumplimiento de los umbrales de pruebas definidos en Lab 3 | Hard: bloquear avance si falla un requisito obligatorio | Autor | Informes de pruebas |
 | G6 · Planificado (Lab 5) | SLO y fiabilidad en operación | Objetivos SLI/SLO aprobados para el servicio | Soft inicialmente; endurecer tras validar mediciones | Responsable del servicio | Paneles de métricas e informes |
 
-Los gates G0 a G3 todavía no están completamente implantados. Su configuración y comprobación práctica se realizará en la Parte I. Los umbrales de los gates posteriores son propuestas iniciales que deberán concretarse en sus respectivos laboratorios.
+Los gates G0 a G3 se han implantado durante el Lab 2. Se ha comprobado su funcionamiento mediante pre-commit, GitHub Actions, SonarQube Cloud y la revisión obligatoria de Code Owners. Los umbrales de los gates posteriores son propuestas iniciales que deberán concretarse en sus respectivos laboratorios.
 
 ## 8. Seguridad y cadena de suministro · Lab 2 y Lab 4
 
@@ -151,21 +151,21 @@ Las siguientes cifras corresponden al diagnóstico inicial de la Parte C.
 
 | Indicador | Línea base | v1.0.0 |
 |---|---:|---|
-| Líneas de código analizadas | 622 | |
-| Cobertura global de pruebas | 59 % | |
-| Cobertura de `servicio_citas.py` | 58 % | |
-| Cobertura de `dominio/agenda.py` | 0 % | |
-| Deuda técnica | 36 minutos | |
-| Ratio de deuda técnica | 0,2 % | |
-| Calificación de mantenibilidad | A | |
-| Duplicación | 0 % | |
-| Vulnerabilidades señaladas por SonarQube | 9 | |
-| Problemas de fiabilidad señalados | 18 | |
-| Complejidad V(G) de `reservar` | 13 | |
-| Hotspot de `servicio_citas.py` | 230 | |
-| Participación del autor principal en el servicio | 80 % | |
+| Líneas de código analizadas | 622 | 392 |
+| Cobertura global de pruebas | 59 % | 98 % (pytest local) |
+| Cobertura de `servicio_citas.py` | 58 % | No aplica: eliminado |
+| Cobertura de `dominio/agenda.py` | 0 % | 100 % |
+| Deuda técnica | 36 minutos | 0 minutos |
+| Ratio de deuda técnica | 0,2 % | 0,0 % |
+| Calificación de mantenibilidad | A | A |
+| Duplicación | 0 % | 0 % |
+| Vulnerabilidades señaladas por SonarQube | 9 | 1 problema de seguridad (Blocker) |
+| Problemas de fiabilidad señalados | 18 | 0 |
+| Complejidad V(G) de `reservar` | 13 | No aplica: método eliminado |
+| Hotspot de `servicio_citas.py` | 230 | No aplica: archivo eliminado |
+| Participación del autor principal en el servicio | 80 % | No recalculado |
 
-La columna `v1.0.0` se completará en la Parte J para comparar la situación inicial con el resultado del laboratorio.
+Los valores finales proceden de pytest local y SonarQube Cloud. La cobertura de SonarQube es del 99,3 % y la complejidad ciclomática máxima actual medida con Ruff es 8. SonarQube mantiene un hallazgo de seguridad Blocker en `api/app.py`, por lo que el Quality Gate general de `main` figura como Failed. Los controles del PR #25 finalizaron en verde.
 
 Las evidencias principales de la línea base son E4 y E5, acompañadas por C1 y C2.
 

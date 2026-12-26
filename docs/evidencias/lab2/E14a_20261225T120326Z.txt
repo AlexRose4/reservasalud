@@ -1,0 +1,23 @@
+== EVIDENCIA E14a · alumno=E004 · repo=AlexRose4/reservasalud · rama=docs/cierre-lab2 · commit=8d35f42 · hora=2026-12-25T12:03:26Z
+== QUÉ DEMUESTRA: G1: Semgrep bloquea tres hallazgos y posterior correccion en verde
+== ORDEN: bash -c
+    echo "=== EJECUCION FALLIDA ==="
+    gh run view 51578220162 --log-failed |
+      grep -E "3 Code Findings|Findings: 3|avoid-sqlalchemy-text|Process completed with exit code 1"
+
+    echo "=== EJECUCION CORREGIDA ==="
+    gh run view 51580976358 \
+      --json conclusion,url \
+      --jq "{conclusion,url}"
+
+
+=== EJECUCION FALLIDA ===
+G1 · SAST (Semgrep)	UNKNOWN STEP	2026-12-24T11:46:08.0162631Z │ 3 Code Findings │
+G1 · SAST (Semgrep)	UNKNOWN STEP	2026-12-24T11:46:08.0163798Z    ❯❯❱ python.sqlalchemy.security.audit.avoid-sqlalchemy-text.avoid-sqlalchemy-text
+G1 · SAST (Semgrep)	UNKNOWN STEP	2026-12-24T11:46:08.0217767Z  • Findings: 3 (3 blocking)
+G1 · SAST (Semgrep)	UNKNOWN STEP	2026-12-24T11:46:08.2131248Z ##[error]Process completed with exit code 1.
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:46:01.0532294Z ##[error]Process completed with exit code 1.
+=== EJECUCION CORREGIDA ===
+{"conclusion":"success","url":"https://github.com/AlexRose4/reservasalud/actions/runs/51580976358"}
+
+== CÓDIGO DE SALIDA: 0
