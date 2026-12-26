@@ -29,3 +29,4 @@
 | E13a | G1: Trivy detecta dependencia vulnerable antes de la correccion | [E13a_20261226T105505Z.txt](E13a_20261226T105505Z.txt) | `8d35f42` | https://github.com/AlexRose4/reservasalud/actions/runs/51578220162 |
 | E13b | G1: dependencias corregidas y cuatro controles en verde | [E13b_20261226T105508Z.txt](E13b_20261226T105508Z.txt) | `8d35f42` | https://github.com/AlexRose4/reservasalud/actions/runs/51580976358 |
 | E13c | G1: Trivy bloquea cuatro vulnerabilidades HIGH en python-multipart | [E13c_20261226T105714Z.txt](E13c_20261226T105714Z.txt) | `8d35f42` | https://github.com/AlexRose4/reservasalud/actions/runs/51578220162 |
+| E15 | Release v1.0.0 con notas y paquete de evidencias E004 | [E15_20261226T114125Z.txt](E15_20261226T114125Z.txt) | `de77c5d` | https://github.com/AlexRose4/reservasalud/releases/tag/v1.0.0 |

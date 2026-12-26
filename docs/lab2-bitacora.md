@@ -382,6 +382,19 @@ de las pruebas de bloqueo y de las correcciones.
 ### Cierre y entrega
 
 Actualicé la versión declarada del proyecto a `1.0.0`.
-Queda pendiente incorporar en esta sección el resultado
-definitivo del Pull Request de cierre, la Release
-`v1.0.0` y la evidencia E15 cuando se completen.
+El cierre documental se incorporó mediante el
+[PR #26](https://github.com/AlexRose4/reservasalud/pull/26), aprobado por el Code Owner y fusionado
+después de superar los cuatro controles obligatorios
+de GitHub Actions.
+
+Publiqué la [Release v1.0.0](https://github.com/AlexRose4/reservasalud/releases/tag/v1.0.0) sobre el commit
+`de77c5d`, con las notas de versión y los archivos
+`evidencias-lab2-E004.tar.gz` y
+`evidencias-lab2-E004.tar.gz.sha256`.
+
+Comprobé que la etiqueta apunta al commit de cierre
+y que la suma SHA-256 del paquete es correcta.
+La evidencia E15 registra la Release y los dos adjuntos.
+
+La evidencia E15 se incorporará al repositorio mediante
+un último Pull Request de documentación.
