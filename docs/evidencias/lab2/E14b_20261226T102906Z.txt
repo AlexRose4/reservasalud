@@ -1,0 +1,19 @@
+== EVIDENCIA E14b · alumno=E004 · repo=AlexRose4/reservasalud · rama=docs/cierre-lab2 · commit=8d35f42 · hora=2026-12-26T10:29:06Z
+== QUÉ DEMUESTRA: G3: proteccion obligatoria de main y aprobacion de Code Owner
+== ORDEN: bash -c
+    echo "=== PROTECCION DE MAIN ==="
+    gh api repos/AlexRose4/reservasalud/rulesets/30229460 \
+      --jq "{enforcement,rules:[.rules[] | select(.type==\"pull_request\" or .type==\"required_status_checks\")]}"
+
+    echo "=== PR DE COMPROBACION ==="
+    gh pr view 25 \
+      --json number,state,url,reviews \
+      --jq "{number,state,url,reviews:[.reviews[] | {author:.author.login,state}]}"
+
+
+=== PROTECCION DE MAIN ===
+{"enforcement":"active","rules":[{"parameters":{"allowed_merge_methods":["merge","squash","rebase"],"dismiss_stale_reviews_on_push":true,"require_code_owner_review":true,"require_extra_approval_for_unattributed_changes":false,"require_last_push_approval":true,"required_approving_review_count":1,"required_review_thread_resolution":true,"required_reviewers":[]},"type":"pull_request"},{"parameters":{"do_not_enforce_on_create":false,"required_status_checks":[{"context":"G1 · Build, estilo, arquitectura y pruebas","integration_id":15368},{"context":"G1 · SAST (Semgrep)","integration_id":15368},{"context":"G1 · SCA (Trivy)","integration_id":15368},{"context":"G2 · SonarQube Cloud (Sonar way)","integration_id":15368}],"strict_required_status_checks_policy":true},"type":"required_status_checks"}]}
+=== PR DE COMPROBACION ===
+{"number":25,"reviews":[{"author":"alopez579-ucam","state":"APPROVED"},{"author":"AlexRose4","state":"COMMENTED"}],"state":"MERGED","url":"https://github.com/AlexRose4/reservasalud/pull/25"}
+
+== CÓDIGO DE SALIDA: 0

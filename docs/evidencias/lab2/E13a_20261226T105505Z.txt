@@ -1,0 +1,79 @@
+== EVIDENCIA E13a · alumno=E004 · repo=AlexRose4/reservasalud · rama=docs/cierre-lab2 · commit=8d35f42 · hora=2026-12-26T10:55:05Z
+== QUÉ DEMUESTRA: G1: Trivy detecta dependencia vulnerable antes de la correccion
+== ORDEN: bash -c
+    echo "=== EJECUCION FALLIDA ==="
+    gh run view 51578220162 --log-failed |
+      grep -Ei "python-multipart|CVE-|HIGH|CRITICAL|Trivy|vulnerabilit" |
+      head -60
+
+    echo "=== RESULTADO ==="
+    gh run view 51578220162 \
+      --json conclusion,url \
+      --jq "{conclusion,url}"
+
+
+=== EJECUCION FALLIDA ===
+G1 · SCA (Trivy)	UNKNOWN STEP	﻿2026-12-24T11:45:46.7367534Z Current runner version: '2.338.2'
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7385582Z ##[group]Runner Image Provisioner
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7386342Z Hosted Compute Agent
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7386747Z Version: 20261111.635
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7387195Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7387717Z Build Date: 2026-11-11T01:49:01Z
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7388204Z Worker ID: {b732e30f-460c-4f37-abb6-0e8a290165b8}
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7388728Z Region: us-east-1
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7389107Z Cloud: AWS
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7389473Z ##[endgroup]
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7390473Z ##[group]Operating System
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7390908Z Ubuntu
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7391577Z 24.04.5
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7391964Z LTS
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7392338Z ##[endgroup]
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7392709Z ##[group]Runner Image
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7393110Z Image: ubuntu-24.04
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7393527Z Version: 20261129.29.1
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7394456Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7395535Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7396246Z ##[endgroup]
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7397148Z ##[group]GITHUB_TOKEN Permissions
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7398928Z Contents: read
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7399324Z Metadata: read
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7399717Z ##[endgroup]
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7401554Z Secret source: Actions
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7402221Z Cache mode: write
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7402702Z Prepare workflow directory
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7688121Z Prepare all required actions
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:46.7761432Z Getting action download info
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:47.0224379Z Download action repository 'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1' (SHA:3d3c42e5aac5ba805825da76410c181273ba90b1)
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:47.9497993Z Download action repository 'aquasecurity/trivy-action@a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8' (SHA:a9c7b0f06e461e9d4b4d1711f154ee024b8d7ab8)
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:48.1388327Z Getting action download info
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:48.3031777Z Download action repository 'aquasecurity/setup-trivy@3fb12ec12f41e471780db15c232d5dd185dcb514' (SHA:3fb12ec12f41e471780db15c232d5dd185dcb514)
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:48.3951624Z Download action repository 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae' (SHA:27d5ce7f107fe9357f9df03efb73ab90386fccae)
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:48.5634499Z Getting action download info
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:48.7167669Z Download action repository 'actions/cache@9255dc7a253b0ccc959486e2bca901246202afeb' (SHA:9255dc7a253b0ccc959486e2bca901246202afeb)
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:48.8367427Z Download action repository 'actions/checkout@8e8c483db84b4bee98b60c0593521ed34d9990e8' (SHA:8e8c483db84b4bee98b60c0593521ed34d9990e8)
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:48.9453998Z Complete job name: G1 · SCA (Trivy)
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0141752Z ##[group]Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0143164Z with:
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0143881Z   repository: AlexRose4/reservasalud
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0149415Z   token: ***
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0150108Z   ssh-strict: true
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0150833Z   ssh-user: git
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0151720Z   persist-credentials: true
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0152496Z   clean: true
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0153208Z   sparse-checkout-cone-mode: true
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0154022Z   fetch-depth: 1
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0154706Z   fetch-tags: false
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0155414Z   show-progress: true
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0156098Z   lfs: false
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0156758Z   submodules: false
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0157576Z   set-safe-directory: true
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0158425Z   allow-unsafe-pr-checkout: false
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:49.0159477Z ##[endgroup]
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:51.1780829Z Syncing repository: AlexRose4/reservasalud
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:51.1782431Z ##[group]Getting Git version info
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:51.1782818Z Working directory is '/home/runner/work/reservasalud/reservasalud'
+G1 · SCA (Trivy)	UNKNOWN STEP	2026-12-24T11:45:51.1783448Z [command]/usr/bin/git version
+=== RESULTADO ===
+{"conclusion":"failure","url":"https://github.com/AlexRose4/reservasalud/actions/runs/51578220162"}
+
+== CÓDIGO DE SALIDA: 0

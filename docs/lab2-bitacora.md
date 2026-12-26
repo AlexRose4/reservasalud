@@ -133,6 +133,255 @@ Con estos resultados queda realizado el diagnóstico inicial de calidad. La corr
 
 ## Sesión 2 (Partes D a F)
 
+### Plan de aseguramiento de la calidad
+
+A partir de los resultados del diagnóstico inicial, preparé el Plan de
+Aseguramiento de la Calidad del Software (ACS). Identifiqué requisitos
+de calidad medibles, sus criterios de aceptación y los controles
+necesarios para comprobarlos.
+
+Organicé las actuaciones por prioridad, especialmente las relacionadas
+con seguridad, pruebas y mantenibilidad. También definí los gates de
+calidad, sus umbrales, responsables y evidencias.
+
+El plan quedó documentado en `docs/quality/PLAN-ACS.md` y se utilizó
+como referencia durante las siguientes partes del laboratorio.
+
+### Pruebas y corrección de problemas
+
+Preparé pruebas para caracterizar el comportamiento existente antes
+de modificar la arquitectura. Incorporé casos de validación y pruebas
+con técnicas de partición de equivalencia y valores límite.
+
+Una de las comprobaciones más importantes fue la vulnerabilidad
+de inyección SQL encontrada en el historial de pacientes. La corrección
+consistió en sustituir las consultas construidas dinámicamente por
+consultas parametrizadas y verificar el comportamiento resultante.
+
+Las pruebas permitieron comprobar tanto los escenarios correctos como
+los errores esperados, evitando depender únicamente de las pruebas
+manuales de la API.
+
+### Revisión estructural y apoyo de IA
+
+Revisé el diseño del servicio heredado, prestando atención a la
+concentración de responsabilidades, las dependencias externas, la
+complejidad y la dificultad para realizar pruebas aisladas.
+
+Utilicé una revisión asistida por IA como apoyo para identificar
+posibles problemas. Contrasté sus observaciones con el código y
+documenté cuáles estaban justificadas y cuáles necesitaban
+comprobaciones adicionales.
+
+Las conclusiones y la auditoría quedaron recogidas en los documentos
+de revisión estructural y en la evidencia E8.
+
+### Relación de cambios y evidencias de la sesión 2
+
+El Plan ACS v0.1 y ADR-0001 se incorporaron mediante el
+[PR #8](https://github.com/AlexRose4/reservasalud/pull/8).
+
+La suite de caracterización quedó recogida en el
+[PR #10](https://github.com/AlexRose4/reservasalud/pull/10).
+La primera evidencia E6 registró 29 casos superados.
+
+Para corregir la inyección SQL, comprobé primero el fallo
+con E7a y después su resolución con E7b. La corrección
+se integró mediante el
+[PR #12](https://github.com/AlexRose4/reservasalud/pull/12).
+Una segunda evidencia E6 registró la caracterización
+completa tras corregir la consulta.
+
+La revisión estructural y la auditoría de IA quedaron
+incorporadas mediante el
+[PR #14](https://github.com/AlexRose4/reservasalud/pull/14),
+con los resultados de E8 y la documentación de revisión.
+
+---
+
+### Discusión técnica de la revisión estructural
+
+La auditoría de la Parte F contiene diez observaciones de IA
+contrastadas con el código heredado y las evidencias del
+laboratorio. Nueve se clasificaron como correctas, una de
+ellas con matices, y una como discutible.
+
+En el PR #14 se planteó una cuestión sobre el cierre de
+las conexiones SMTP si falla `send_message()`. La
+respuesta fue comprobar primero ese escenario mediante
+una prueba que reproduzca la excepción, antes de
+modificar el código.
+
+- Comentario de revisión:
+  https://github.com/AlexRose4/reservasalud/pull/14#discussion_r5039035784
+- Respuesta técnica:
+  https://github.com/AlexRose4/reservasalud/pull/14#discussion_r5039042582
+
+Esta discusión corresponde a una revisión del propio
+repositorio ReservaSalud. No se contabiliza como
+revisión del repositorio de otro estudiante.
+
 ## Sesión 3 (Partes G y H)
 
+### Refactorización y separación de responsabilidades
+
+Reorganicé ReservaSalud en paquetes de dominio, aplicación,
+adaptadores y API. El objetivo fue separar las reglas de negocio
+de la infraestructura y facilitar las pruebas.
+
+La refactorización se realizó por pasos, manteniendo las
+comprobaciones de regresión. Una vez trasladadas las
+responsabilidades necesarias, eliminé el antiguo
+`servicio_citas.py`.
+
+Incorporé contratos de arquitectura mediante import-linter
+para comprobar las dependencias permitidas entre paquetes.
+
+### Pruebas y dobles de prueba
+
+Adapté las pruebas a la nueva organización e incorporé dobles
+de prueba para reducir la dependencia de servicios externos
+en los casos que correspondía.
+
+Comprobé que las pruebas unitarias podían ejecutarse con
+Docker detenido. También medí los tiempos de ejecución
+de las suites y revisé las evidencias de las pruebas
+de contratos de arquitectura.
+
+Las evidencias E9, E10 y E11 recogen estas comprobaciones.
+
+### Resultado de las mediciones
+
+La ejecución final de pytest que se tomó como referencia
+terminó con 43 pruebas superadas y una cobertura global
+del 98 % en local.
+
+El módulo `dominio/agenda.py` alcanzó el 100 % de cobertura.
+En SonarQube Cloud la cobertura registrada fue del 99,3 %,
+la deuda técnica de 0 minutos y la mantenibilidad A.
+
+La complejidad ciclomática máxima actual medida con Ruff
+fue de 8. Estos datos se incorporaron al Plan ACS para
+compararlos con la situación inicial.
+
+### Relación de cambios y evidencias de la sesión 3
+
+La migración hacia puertos y adaptadores se incorporó
+mediante el
+[PR #15](https://github.com/AlexRose4/reservasalud/pull/15).
+La evidencia E9 recoge la comprobación de la
+caracterización después de eliminar el servicio heredado.
+
+Las pruebas unitarias con dobles se integraron mediante el
+[PR #17](https://github.com/AlexRose4/reservasalud/pull/17).
+E10a contiene cinco ejecuciones de cada suite y E10b
+documenta las pruebas unitarias en verde con Docker parado.
+
+Los contratos de arquitectura se integraron mediante el
+[PR #19](https://github.com/AlexRose4/reservasalud/pull/19).
+E11a registra dos incumplimientos provocados para comprobar
+los bloqueos y E11b registra los tres contratos cumplidos.
+
+---
+
+### Comparación de tiempos de las suites
+
+Para comparar las pruebas de caracterización con las unitarias,
+ejecuté cinco veces cada suite mediante `scripts/medir_suites.sh`.
+
+| Medición | Caracterización | Unitarias |
+|---|---:|---:|
+| Pruebas ejecutadas | 30 | 13 |
+| Número de ejecuciones | 5 | 5 |
+| Tiempo medio de la suite | 1,359 s | 0,012 s |
+| Tiempo medio por prueba | 45,3 ms | 0,9 ms |
+
+Las pruebas unitarias se ejecutaron más rápidamente en esta
+medición y pudieron comprobarse con Docker detenido.
+
+La comparación es orientativa porque ambas suites contienen
+un número diferente de pruebas y utilizan dependencias
+distintas. Por ello, no se puede atribuir toda la diferencia
+de tiempos únicamente a la arquitectura.
+
+Los resultados completos se conservan en la evidencia E10a.
+
 ## Sesión 4 (Partes I y J)
+
+### Implantación de los controles de calidad
+
+Configuré los controles G0 a G3. En G0 utilicé pre-commit
+con Ruff, Gitleaks e import-linter para comprobar estilo,
+secretos y contratos de arquitectura antes de aceptar
+un commit.
+
+En GitHub Actions configuré los trabajos obligatorios
+de pruebas y arquitectura, Semgrep, Trivy y SonarQube Cloud.
+
+Durante las primeras ejecuciones aparecieron tres hallazgos
+bloqueantes de Semgrep y problemas de seguridad relacionados
+con la dependencia `python-multipart==0.0.17`.
+La dependencia se actualizó a `0.0.31` mediante Dependabot.
+
+Posteriormente, el PR #23 superó los cuatro controles
+del pipeline.
+
+### Protección de main y pruebas negativas
+
+Comprobé el bloqueo de commits que incluían un secreto
+ficticio y de cambios que incumplían los contratos de
+arquitectura. Los resultados se conservaron en E12.
+
+También verifiqué que la regla propia de Semgrep
+`sql-construida-con-cadenas` detectaba consultas SQL
+dinámicas, incluso cuando `text` se importa directamente
+de SQLAlchemy. La prueba produjo un hallazgo bloqueante
+y un código de salida 1, registrado en E14c.
+
+Configuré el ruleset de `main` para exigir una aprobación
+de Code Owner y cuatro checks obligatorios. En el PR #25
+comprobé el bloqueo de la fusión sin aprobación y la
+posibilidad de fusionar después de una revisión válida.
+
+### Revisión de resultados y limitaciones
+
+Actualicé el Plan ACS con los resultados finales y
+documenté la decisión sobre los gates mediante ADR-0003.
+
+Aunque los controles del PR finalizaron en verde,
+la vista general de SonarQube para `main` todavía
+mostraba un problema de seguridad de nivel Blocker,
+por lo que su Quality Gate general figuraba como Failed.
+Dejé constancia de esta diferencia en lugar de presentar
+el resultado como si no existieran problemas pendientes.
+
+### Referencias de las comprobaciones de G0 a G3
+
+La actualización de la dependencia vulnerable se integró en el
+[PR #20](https://github.com/AlexRose4/reservasalud/pull/20).
+Trivy había detectado cuatro vulnerabilidades HIGH en
+`python-multipart==0.0.17`, documentadas en E13c.
+
+La configuración de G0 se integró en el
+[PR #22](https://github.com/AlexRose4/reservasalud/pull/22).
+
+Los cuatro controles del pipeline se incorporaron mediante el
+[PR #23](https://github.com/AlexRose4/reservasalud/pull/23).
+La ejecución 51580976358 terminó correctamente en los
+cuatro trabajos obligatorios.
+
+CODEOWNERS se configuró en el
+[PR #24](https://github.com/AlexRose4/reservasalud/pull/24).
+El [PR #25](https://github.com/AlexRose4/reservasalud/pull/25)
+sirvió para verificar el requisito de aprobación antes
+de fusionar cambios en `main`.
+
+Las evidencias E12, E13 y E14 conservan los resultados
+de las pruebas de bloqueo y de las correcciones.
+
+### Cierre y entrega
+
+Actualicé la versión declarada del proyecto a `1.0.0`.
+Queda pendiente incorporar en esta sección el resultado
+definitivo del Pull Request de cierre, la Release
+`v1.0.0` y la evidencia E15 cuando se completen.
